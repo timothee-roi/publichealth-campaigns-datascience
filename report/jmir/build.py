@@ -404,22 +404,22 @@ results_tex = '\\section{Results}\n' + restructure_paragraph_heads(restructure_s
 disc = S['Discussion']
 dch = re.split(r'\\paragraph\{([^}]*)\}\s*', disc)
 DP = {dch[i].strip().rstrip('.'): dch[i + 1].strip() for i in range(1, len(dch), 2)}
-assert list(DP) == ['Most of the coupling reflects the campaign calendar', 'Movember', 'Predictive, not causal',
-                    'Limitations', 'Scope'], list(DP)
+assert list(DP) == ['Most of the coupling reflects the campaign calendar', 'Movember', 'Events with a varying date',
+                    'Limitations'], list(DP)
 comparison = (
     'Earlier studies of awareness campaigns compared a campaign period with a baseline and found that searches rise '
     'during the campaign \\cite{glynn2011,gonzalezpadilla2021,ayers2016}. Searches in our data also peak during the '
     'campaign month for all four campaigns (Table~\\ref{tab:peaklag}). Studies that paired news volume with search volume found a '
     'link in one direction or the other \\cite{weeks2010,kwak2018}. Without accounting for the calendar, our standard '
-    'Granger tests also found at least one significant direction for 7 of the 8 campaign\\textendash direction pairs, '
+    'Granger tests reported a link in 7 of the 8 campaign\\textendash direction pairs, '
     'but our simulations show that a calendar shared by two series can produce such links when no day-to-day link '
     'exists, and the season-swap tests removed nearly all of them. We did not apply these tests to the data of the '
     'earlier studies, so we cannot say whether their results reflect a shared calendar. The check is relevant to any '
     'Granger analysis of series that follow the same recurring calendar.')
-disc_tex = ('\\section{Discussion}\n\\subsection{Principal Results}\n%s\n\n%s\n\n%s\n\n\\subsection{Limitations}\n%s\n\n%s\n\n'
+disc_tex = ('\\section{Discussion}\n\\subsection{Principal Results}\n%s\n\n%s\n\n%s\n\n\\subsection{Limitations}\n%s\n\n'
             '\\subsection{Comparison With Prior Work}\n%s\n\n') % (
-    DP['Most of the coupling reflects the campaign calendar'], DP['Movember'], DP['Predictive, not causal'],
-    DP['Limitations'], DP['Scope'], comparison)
+    DP['Most of the coupling reflects the campaign calendar'], DP['Movember'], DP['Events with a varying date'],
+    DP['Limitations'], comparison)
 concl = S['Conclusion and future work']
 disc_tex += '\\subsection{Conclusions}\n' + concl.strip() + '\n'
 
